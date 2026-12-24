@@ -156,6 +156,18 @@ def test_scale_matrix(f):
     assert_allclose(np.dot(S, v)[:3], -1.234 * v[:3])
 
 
+@pytest.mark.parametrize("factor", [1.1, -1.1, 0.5])
+@pytest.mark.parametrize("origin", [None, [1.0, -2.0, 0.5]])
+def test_scale_matrix_direction_matches_py(factor, origin):
+    # Regression test for #962: C implementation must normalize direction.
+    direction = [1.0, 2.0, 0.0]
+    S_c = t.scale_matrix(factor=factor, origin=origin, direction=direction)
+    S_py = t._py_scale_matrix(
+        factor=factor, origin=origin, direction=direction
+    )
+    assert_allclose(S_c, S_py)
+
+
 def test_scale_from_matrix():
     factor = 7
     origin = np.array([0.2, 0.2, 0.2])  # arbitrary values
