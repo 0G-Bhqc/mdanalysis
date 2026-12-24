@@ -362,7 +362,11 @@ class TestH5MDReaderWithRealTrajectory(object):
                     "unit"
                 ] = "random string"
         with pytest.raises(
-            RuntimeError, match=" is not recognized by H5MDReader."
+            RuntimeError,
+            match=(
+                " is not recognized by H5MDReader. Please raise an issue in"
+                " https://github.com/MDAnalysis/mdanalysis/issues"
+            ),
         ):
             u = mda.Universe(TPR_xvf, outfile)
 
@@ -473,7 +477,13 @@ class TestH5MDReaderWithRealTrajectory(object):
                 del g["particles/trajectory/position/time"].attrs["unit"]
                 del g["particles/trajectory/box/edges/value"].attrs["unit"]
         with pytest.raises(
-            ValueError, match="H5MD file must have readable units if"
+            ValueError,
+            match=(
+                "H5MD file must have readable units if ``convert_units`` is"
+                " set to ``True``. MDAnalysis sets ``convert_units=True`` by"
+                " default. Set ``convert_units=False`` to load Universe"
+                " without units."
+            ),
         ):
             u = mda.Universe(TPR_xvf, outfile, convert_units=True)
 
