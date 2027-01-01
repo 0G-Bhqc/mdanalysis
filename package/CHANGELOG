@@ -16,11 +16,14 @@ The rules for this file:
 -------------------------------------------------------------------------------
 ??/??/?? IAlibay, sumitsaraswat362, BradyAJohnston, carlosvega, erikfransson,
          orbeckst, jberg5, jpkrowe, javin1106, thebhavye, tanmaysainighy,
-         srikarjy, amruthesht, RMeli
+         srikarjy, amruthesht, RMeli, 0G-Bhqc
 
  * 2.12.0
 
 Fixes
+ * Fixed truncated error messages in ``H5MDReader`` when encountering
+   unrecognized or missing units by parenthesizing multi-line string
+   literals (Issue #4722)
  * Updated tests that still used `numpy.testing.assert_almost_equal` and
    `numpy.testing.assert_array_almost_equal` to use
    `numpy.testing.assert_allclose` (for arrays) or `pytest.approx` (for
