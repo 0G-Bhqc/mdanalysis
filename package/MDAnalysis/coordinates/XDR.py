@@ -214,7 +214,10 @@ class XDRBaseReader(base.ReaderBase):
                 self._ts_kwargs["dt"] = dt
             self._xdr.seek(1)
         except StopIteration:
-            dt = 0
+            if dt is None:
+                dt = 0
+            else:
+                self._ts_kwargs["dt"] = dt
 
         self.ts = self._Timestep(self.n_atoms, **self._ts_kwargs)
         self._frame = 0

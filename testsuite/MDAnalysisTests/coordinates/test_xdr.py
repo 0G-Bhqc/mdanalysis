@@ -213,6 +213,27 @@ class _GromacsReader(object):
             2500.0, abs=1.5e-4
         ), "wrong timestep dt when dt set"
 
+    def test_single_frame_dt_when_dt_set(self, universe, tmpdir):
+        ext = os.path.splitext(self.filename)[1]
+        outfile = str(tmpdir.join("single-frame" + ext))
+        with universe.trajectory.Writer(outfile) as W:
+            W.write(universe.atoms)
+
+        u_default = mda.Universe(GRO, outfile)
+        assert_equal(u_default.trajectory.n_frames, 1)
+        assert u_default.trajectory.dt == pytest.approx(
+            0.0, abs=1.5e-4
+        ), "wrong default timestep dt for single-frame trajectory"
+
+        u_with_dt = mda.Universe(GRO, outfile, dt=2500)
+        assert_equal(u_with_dt.trajectory.n_frames, 1)
+        assert u_with_dt.trajectory.dt == pytest.approx(
+            2500.0, abs=1.5e-4
+        ), "wrong explicit timestep dt for single-frame trajectory"
+        assert u_with_dt.trajectory.time == pytest.approx(
+            0.0, abs=1.5e-4
+        ), "wrong initial time for single-frame trajectory"
+
     def test_totaltime(self, universe):
         # test_totaltime(): need to reduce precision because dt is only precise
         # to ~4 decimals and accumulating the inaccuracy leads to even lower
