@@ -16,11 +16,14 @@ The rules for this file:
 -------------------------------------------------------------------------------
 ??/??/?? IAlibay, sumitsaraswat362, BradyAJohnston, carlosvega, erikfransson,
          orbeckst, jberg5, jpkrowe, javin1106, thebhavye, tanmaysainighy,
-         srikarjy, amruthesht, RMeli
+         srikarjy, amruthesht, RMeli, 0G-Bhqc
 
  * 2.12.0
 
 Fixes
+ * Normalized the ``direction`` vector in the C implementation of
+   ``scale_matrix`` to match the pure-Python implementation, raising
+   ``ValueError`` for zero-length direction vectors (Issue #962)
  * Updated tests that still used `numpy.testing.assert_almost_equal` and
    `numpy.testing.assert_array_almost_equal` to use
    `numpy.testing.assert_allclose` (for arrays) or `pytest.approx` (for
